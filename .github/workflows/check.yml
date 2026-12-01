@@ -31,7 +31,7 @@ jobs:
       - run: latexmk paper-anon
 
       # Highlight misspelled words in the PDF
-      - uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+      - uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: aspell aspell-en aspell-de
           version: 1.0
@@ -76,7 +76,7 @@ jobs:
           texlogsieve paper.log | tee -a "$GITHUB_STEP_SUMMARY" || true
           echo '```' >> $GITHUB_STEP_SUMMARY
       - name: Install pdftotext
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: poppler-utils
           version: 1.1 # bumped after a cache saved during an apt mirror outage lacked pdftotext
@@ -93,7 +93,7 @@ jobs:
         # On the weekly run, the PDF published from main is the baseline; pages that differ are
         # rendered side by side in the artifact "pdf-diff". A difference is a warning, not a failure.
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: poppler-utils imagemagick
           version: 1.1 # bumped after a cache saved during an apt mirror outage lacked the packages
@@ -162,7 +162,7 @@ jobs:
           texhash
           tlmgr generate language --rebuild-sys
       - name: Install pdftoppm and ImageMagick
-        uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+        uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: poppler-utils imagemagick
           version: 1.1 # bumped after a cache saved during an apt mirror outage lacked the packages
@@ -349,7 +349,7 @@ jobs:
     steps:
       - name: Set up Git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
+      - uses: awalsh128/cache-apt-pkgs-action@009d70260b0f2e115cfa77447f8bd04c8e797064 # v2.0.0
         with:
           packages: libyaml-tiny-perl libfile-homedir-perl
           version: 1.0
