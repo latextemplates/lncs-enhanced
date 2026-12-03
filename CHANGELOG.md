@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 From 2022-03-01 onwards, versioning is done using [Calendar Versioning](https://calver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- `make lint` and the Docker commands in the README use the DANTE e.V. image `danteev/texlive:2026-D`.
+
+### Fixed
+
+- `make split-sentences` leaves more LaTeX intact: a sentence may begin with a command such as `\emph{` or `\Cref{` or with inline math, a sentence ending inside a group keeps its closing brace on the line, and `.\footnote{`, `et~al.\` with a control space, and similar constructs are no longer split. A comment after a full stop (`% chktex 18`) stays on its line.
+
 ## [2026-11-20]
 
 ### Added
